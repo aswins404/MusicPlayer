@@ -208,7 +208,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .queue-item { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 28px; align-items: center; gap: 5px; min-width: 0; padding: 9px 0; border-top: 1px solid #292a26; }
 .queue-item:first-child { border-top: 0; }
 .queue-item-index { color: #777970; font-size: 9px; text-align: center; }
-.queue-item-title { min-width: 0; overflow: hidden; color: #dad8cf; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.queue-item-title { display:block; min-width: 0; overflow: hidden; color: #dad8cf; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
 .queue-item.priority .queue-item-title { color: var(--accent); }
 .queue-item-path { grid-column: 2; grid-row: 2; max-width: 100%; margin-top: -4px; overflow: hidden; color: #777970; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
 .queue-item-status { grid-column: 3; grid-row: 1; color: var(--green); font-size: 8px; white-space: nowrap; }
@@ -218,7 +218,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .site-footer a { color: #92948c; }
 .site-footer a:hover { color: var(--accent); }
 
-.player { position: fixed; z-index: 20; inset: auto 0 0; display: grid; min-height: var(--player-height); grid-template-columns: minmax(0, .9fr) minmax(330px, 1.2fr) minmax(150px, .65fr); align-items: center; gap: 20px; padding: 13px 28px; border-top: 1px solid #383933; background: #121310f5; box-shadow: 0 -4px 16px #0004; }
+.player { position: fixed; z-index: 20; inset: auto 0 0; display: grid; min-height: var(--player-height); grid-template-columns: minmax(0, .9fr) minmax(330px, 1.2fr) minmax(150px, .65fr); align-items: center; gap: 20px; padding: 13px 28px; overflow:hidden; border-top: 1px solid #383933; background: #121310f5; box-shadow: 0 -4px 16px #0004; isolation:isolate; }
+.player::before, .player::after { display:none; position:absolute; z-index:-1; inset:-30px; pointer-events:none; content:""; opacity:0; transition:opacity .55s ease; }
+.player::before { background-image:var(--player-art); background-position:center 42%; background-size:cover; filter:blur(18px); transform:scale(1.08); }
+.player::after { inset:0; background:linear-gradient(90deg,#11120fee,#141510d9 48%,#11120ff0),linear-gradient(0deg,#10110ff0,#10110f88); }
+.player.has-art::before, .player.has-art::after { opacity:1; }
+.player > :not(audio) { position:relative; z-index:1; }
 .player audio { display: none; }
 .current-track { display: flex; min-width: 0; align-items: center; gap: 11px; }
 .player-art-placeholder { display: grid; width: 52px; height: 52px; flex: none; place-items: center; border: 1px solid #a8c69f25; border-radius: 7px; background: radial-gradient(circle at 70% 25%, #ff6b4a66, transparent 46%), linear-gradient(145deg, #293027, #3c382d); color: #f4b090; font-size: 20px; }
@@ -541,6 +546,8 @@ input[type="range"] { height: 3px; accent-color: var(--accent); cursor: pointer;
 .nav-main .nav-item.active { background:var(--panel-2); }
 .nav-main .nav-item:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .queue-current-info { display:grid; min-width:0; flex:1; gap:2px; }
+.queue-current-art { width:37px; height:37px; flex:none; border-radius:7px; object-fit:cover; background:linear-gradient(145deg,#293027,#3c382d); }
+.queue-current-art-placeholder { display:grid; place-items:center; color:var(--green); }
 .queue-current-info > strong { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .queue-download-progress { position:relative; width:min(100%,420px); height:4px; margin-top:4px; overflow:hidden; border-radius:99px; background:#343530; }
 .queue-download-progress > span { display:block; width:0; height:100%; border-radius:inherit; background:var(--green); transition:width .16s linear; }
@@ -561,6 +568,8 @@ input[type="range"] { height: 3px; accent-color: var(--accent); cursor: pointer;
 }
 @media (max-width:720px) {
   :root { --player-height:174px; }
+  .player::before, .player::after { display:block; }
+  .player.has-art::before, .player.has-art::after { opacity:1; }
   .sidebar { align-items:center; overflow:visible; }
   .brand > span:last-child { display:inline; }
   .nav-main { flex:1; justify-content:flex-end; }
