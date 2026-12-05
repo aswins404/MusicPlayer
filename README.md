@@ -2,7 +2,7 @@
 
 A lightweight, dark-themed, browser-based music player for listening to audio from **public MEGA folders** and managing **M3U/M3U8 playlists**.
 
-**Website:** https://aswins404.github.io/orbit
+**Website:** https://aswins404.github.io/OrbitMusicPlayer
 
 Orbit runs in your browser and does not require you to sign in to a MEGA account. Connect a public MEGA folder, browse its audio files, and manage playback and playlists from one interface.
 
